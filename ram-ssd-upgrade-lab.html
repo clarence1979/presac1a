@@ -4792,9 +4792,9 @@ const ITEMS = {
     { id: 'p5q2', type: 'mcq', max: 2, dyn: 'chan', q: 'What does the BIOS show for <b>Memory Channel Mode</b>?',
       opts: ['Single', 'Dual'], hint: 'It is under Memory Installed on the System Information page.' },
     { id: 'p5q3', type: 'mcq', max: 2, q: 'Run <code>free -h</code> in Linux. The <b>total</b> is a bit less than the RAM you installed. Why?',
-      opts: ['One of the sticks is faulty', 'The built-in graphics and the firmware reserve some memory before Linux starts, and Linux counts in GiB', 'Linux deletes some RAM to save power', 'The SSD uses it'], ans: 1,
+      opts: ['One of the sticks is faulty', 'The built-in graphics and the firmware reserve some memory before Linux starts', 'Linux deletes some RAM to save power', 'The SSD uses it'], ans: 1,
       hint: 'Our OptiPlex has no graphics card. Where does its built-in graphics keep its picture?',
-      explain: 'The built-in Intel graphics and the firmware <b>set some memory aside</b> before Linux starts, and Linux shows <b>GiB</b> (1 GiB = 1,073,741,824 bytes). Nothing is missing.' },
+      explain: 'The built-in Intel graphics and the firmware <b>set some memory aside</b> before Linux starts, and <code>free -h</code> drops the decimals, so 15.6Gi shows as 15Gi. Memory sizes are already binary (a 16 GB kit is 16 GiB), so nothing is missing.' },
     { id: 'p5q4', type: 'mcq', max: 2, q: 'Run <code>lsblk -d -o NAME,SIZE,ROTA,TRAN</code>. Which device is the new M.2 SSD?',
       opts: ['sda', 'sr0', 'nvme0n1'], ans: 2,
       hint: 'ROTA = 1 means a rotating (spinning) disk. TRAN shows how it is connected.',
@@ -5505,7 +5505,7 @@ function bind() {
   $('#teachBtn').addEventListener('click', showTeacher);
   $('#muteBtn').addEventListener('click', () => { prefs.mute = !prefs.mute; savePrefs(); renderTop(); });
   let last = Date.now();
-  setInterval(() => { const now = Date.now(); const dt = Math.min(now - last, 5000); last = now; if (S.started && !document.hidden) { S.elapsed += dt; renderClock(); persistSoon(); } }, 1000);
+  setInterval(() => { const now = Date.now(); const dt = Math.max(0, Math.min(now - last, 5000)); last = now; if (S.started && !document.hidden) { S.elapsed += dt; renderClock(); persistSoon(); } }, 1000);
   window.addEventListener('pagehide', persist);
 }
 
