@@ -4943,7 +4943,7 @@ function placeToast(t) {
   if (r && r.width > 320 && r.height > 120) { t.style.maxWidth = Math.min(560, r.width - 32) + 'px'; t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = Math.max(r.top + 10, Math.min(r.bottom, innerHeight) - t.offsetHeight - 12) + 'px'; }
   else { t.style.left = ''; t.style.top = ''; t.style.maxWidth = ''; }
 }
-function toast(msg, ms = 4200) { const t = $('#toast'); t.innerHTML = msg; placeToast(t); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+function toast(msg, ms = 4200) { const t = $('#toast'); t.innerHTML = msg; placeToast(t); requestAnimationFrame(() => placeToast(t)); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 function modal(title, body, buttons = [{ label: 'Close', cls: 'btn' }], opts = {}) {
   closeModal();
   const back = document.createElement('div'); back.className = 'mb'; back.id = 'modalBack';
