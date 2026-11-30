@@ -227,7 +227,7 @@ textarea.ta{width:100%;min-height:92px;border:1px solid #9aa8ba;border-radius:8p
 .facts b{color:var(--yel)}
 
 /* toast + modal */
-#toast{position:fixed;left:50%;top:108px;transform:translateX(-50%) translateY(-14px);background:#0b1016;color:#fff;border:1px solid var(--yel);border-radius:10px;padding:10px 16px;font-size:14.5px;font-weight:600;max-width:min(560px,92vw);box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:.2s;z-index:45;line-height:1.4}
+#toast{position:fixed;left:50%;top:108px;transform:translateX(-50%) translateY(12px);background:#0b1016;color:#fff;border:1px solid var(--yel);border-radius:10px;padding:10px 16px;font-size:14.5px;font-weight:600;max-width:min(560px,92vw);box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:45;line-height:1.4}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .mb{position:fixed;inset:0;background:#05080cc0;display:grid;place-items:center;z-index:50;padding:16px}
 .modal{background:var(--paper);color:var(--ptxt);border-radius:14px;max-width:640px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px #000a}
@@ -4935,11 +4935,11 @@ const sfx = {
 
 /* ---------- toast + modal ---------- */
 let toastT = 0;
-// keep messages over the 3D picture, below the slot map and clear of the right-hand panel
+// keep messages at the foot of the 3D picture: clear of the slot map, the tags at the top and the right-hand panel
 function placeToast(t) {
   const host = document.querySelector('#stageView .v3slot') || document.querySelector('#stageView');
   const r = host && host.getBoundingClientRect();
-  if (r && r.width > 320 && r.height > 120) { t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = (Math.max(r.top, 56) + 10) + 'px'; t.style.maxWidth = Math.min(560, r.width - 32) + 'px'; }
+  if (r && r.width > 320 && r.height > 120) { t.style.maxWidth = Math.min(560, r.width - 32) + 'px'; t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = Math.max(r.top + 10, Math.min(r.bottom, innerHeight) - t.offsetHeight - 12) + 'px'; }
   else { t.style.left = ''; t.style.top = ''; t.style.maxWidth = ''; }
 }
 function toast(msg, ms = 4200) { const t = $('#toast'); t.innerHTML = msg; placeToast(t); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
