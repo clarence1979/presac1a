@@ -178,6 +178,7 @@ textarea.ta{width:100%;min-height:92px;border:1px solid #9aa8ba;border-radius:8p
 .bench .svgwrap>svg{width:100%;height:100%;display:block}
 .hint-bar{background:#0b1016;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.4;color:#d6dee8;min-height:38px}
 .hint-bar b{color:var(--yel)}
+.hint-bar .hb-btn{height:28px;margin:0 4px;vertical-align:middle;border-color:var(--yel);background:#3a3110;color:#fff}
 .hint-bar.warn{border-color:#c98a10;background:#231a05}
 .hint-bar.bad{border-color:#c33;background:#2a0e0f}
 .hint-bar.good{border-color:#2f9e6a;background:#0c2218}
@@ -5578,13 +5579,13 @@ function nextHint() {
   if (k === 'ram') {
     if (isDone('p3act')) return ['good', `Both ${PC.stickGB} GB sticks are in DIMM1 and DIMM2: dual channel. Answer the questions on the right.`];
     const st = b.sticks;
-    if (b.blocked) return ['bad', `<b>Stop.</b> The notch on stick ${b.blocked.k} doesn't line up with the key in DIMM${b.blocked.n}. Turn the stick around.`];
+    if (b.blocked) return ['bad', `<b>Stop.</b> The notch on stick ${b.blocked.k} doesn't line up with the key in DIMM${b.blocked.n}. <button class="tool hb-btn" data-tg="turn">↻ Turn the stick around</button>`];
     if (st.O.at === '1' && st.O.seat === 'in') return ['', 'First, take out the old stick: click a <b>clip</b> at either end of <b>DIMM1</b> to push the clips open.'];
     if (st.O.at === '1' && st.O.seat === 'popped') return ['', 'The old stick has popped up. Click it to lift it out.'];
     if (b.hand === 'O') return ['', 'Put the old stick in the <b>anti-static bag</b> (click the bag).'];
     const placed = ['A', 'B'].filter(x => st[x].seat === 'in').length;
     const rest = ['A', 'B'].find(x => st[x].seat === 'resting'); if (rest) return ['', `Stick ${rest} is sitting in DIMM${st[rest].at}. Click it to press it down until both clips click.`];
-    if (b.hand) return ['', `Holding stick ${b.hand}. ${st[b.hand].flip ? 'Look at the notch: it is on the wrong side. Use <b>Turn the stick around</b>.' : 'The notch matches the key.'} Open the clips on the slot you want, then click the slot.`];
+    if (b.hand) return ['', `Holding stick ${b.hand}. ${st[b.hand].flip ? 'Look at the notch: it is on the wrong side. <button class="tool hb-btn" data-tg="turn">↻ Turn the stick around</button>' : 'The notch matches the key.'} Open the clips on the slot you want, then click the slot.`];
     if (FB.p3act && FB.p3act.cls === 'bad') return ['bad', plain(FB.p3act.html)];
     return ['', placed ? 'Pick up the other new stick from the anti-static bag.' : 'Pick up a new stick from the anti-static bag. Check the notch before you place it.'];
   }
