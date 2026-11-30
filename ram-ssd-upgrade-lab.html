@@ -4937,8 +4937,10 @@ const sfx = {
 /* ---------- toast + modal ---------- */
 let toastT = 0;
 // keep messages at the foot of the 3D picture: clear of the slot map, the tags at the top and the right-hand panel
+const toastRO = window.ResizeObserver ? new ResizeObserver(() => { const t = $('#toast'); if (t && t.classList.contains('show')) placeToast(t); }) : null;
 function placeToast(t) {
   const host = document.querySelector('#stageView .v3slot') || document.querySelector('#stageView');
+  if (toastRO && host && toastRO.h !== host) { toastRO.disconnect(); toastRO.observe(host); toastRO.h = host; }
   const r = host && host.getBoundingClientRect();
   if (r && r.width > 320 && r.height > 120) { t.style.maxWidth = Math.min(560, r.width - 32) + 'px'; t.style.left = (r.left + r.width / 2) + 'px'; t.style.top = Math.max(r.top + 10, Math.min(r.bottom, innerHeight) - t.offsetHeight - 12) + 'px'; }
   else { t.style.left = ''; t.style.top = ''; t.style.maxWidth = ''; }
