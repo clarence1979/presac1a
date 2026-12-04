@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloned Courses · materials.teachingtools.dev</title>
+<meta name="description" content="Eight interactive explainers by other creators, mirrored with permission: System Design, Backcountry 101, Electronics 101, Algo Lab, How It’s Wired, RoverKit, Learn Bitcoin and AI Atlas.">
+<meta property="og:title" content="Cloned Courses">
+<meta property="og:description" content="Eight interactive explainers, mirrored with their authors’ permission, each in one file that runs online or offline.">
+<meta property="og:url" content="https://materials.teachingtools.dev/cloned/">
+<meta property="og:image" content="https://materials.teachingtools.dev/cloned/thumbs/how-its-wired.jpg">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='17' height='17' rx='3' fill='%23f5f0e6' stroke='%231d2740' stroke-width='2.5'/%3E%3Crect x='11' y='4' width='17' height='17' rx='3' fill='%230f766e' stroke='%231d2740' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f5f0e6;
+  --paper-2: #ede6d7;
+  --card: #fbf8f2;
+  --ink: #1d2740;
+  --ink-2: #434d68;
+  --muted: #6b7189;
+  --rule: #d8cdb9;
+  --grid: rgba(29, 39, 64, .055);
+  --teal: #0f766e;
+  --teal-soft: #dcefe9;
+  --amber-soft: #fbf0d6;
+  --radius: 14px;
+  --shadow: 0 1px 0 rgba(29,39,64,.06), 0 8px 24px -12px rgba(29,39,64,.25);
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --accent: var(--teal);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: 16px/1.55 var(--sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-underline-offset: 2px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- masthead ---------- */
+.masthead {
+  display: flex; align-items: center; gap: 20px 32px; flex-wrap: wrap;
+  padding: 20px clamp(16px, 3vw, 36px) 14px;
+}
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand svg { flex: none; }
+.brand h1 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: .14em; text-transform: uppercase; line-height: 1.1; font-weight: 800; }
+.brand .tag { margin: 4px 0 0; font: 600 12px/1 var(--mono); letter-spacing: .3em; color: var(--muted); text-transform: uppercase; }
+.lede { margin: 0; flex: 1 1 340px; max-width: 640px; color: var(--ink-2); font-size: 15px; }
+.stamp {
+  margin-left: auto; padding: 8px 14px; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--card);
+  font: 600 12px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap;
+}
+.stamp b { display: block; font-size: 18px; color: var(--ink); letter-spacing: .04em; }
+
+/* ---------- tabs ---------- */
+.tabs-wrap {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1.5px solid var(--rule);
+}
+.tablist {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin;
+  padding: 0 clamp(16px, 3vw, 36px); scroll-padding-inline: 36px;
+}
+.tab {
+  --accent: var(--teal);
+  flex: none; display: flex; align-items: center; gap: 8px;
+  margin-top: 8px; padding: 10px 12px 11px;
+  border: 1.5px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0;
+  background: transparent; color: var(--ink-2); cursor: pointer;
+  font: 700 12.5px/1.1 var(--sans); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+  position: relative; top: 1.5px;
+}
+@media (max-width: 1599px) { .tab .num { display: none; } }
+.tablist.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+.tablist.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
+.tablist.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.tab .num { font: 600 11px/1 var(--mono); color: var(--muted); letter-spacing: .05em; }
+.tab svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+.tab:hover { background: var(--paper-2); color: var(--ink); }
+.tab[aria-selected="true"] {
+  background: var(--card); color: var(--ink); border-color: var(--rule);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+.tab:focus-visible { outline-offset: -3px; }
+
+/* ---------- panels ---------- */
+main { padding: 18px clamp(16px, 3vw, 36px) 28px; }
+[role="tabpanel"][hidden] { display: none; }
+[role="tabpanel"]:focus { outline: none; }
+[role="tabpanel"]:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: var(--radius); }
+
+/* overview */
+.intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+.intro .box { background: var(--card); border: 1.5px solid var(--rule); border-radius: var(--radius); padding: 16px 20px; }
+.intro h2 { margin: 0 0 6px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+.intro p, .intro ol { margin: 0; color: var(--ink-2); font-size: 15px; }
+.intro ol { padding-left: 1.2em; }
+.intro li + li { margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card {
+  --accent: var(--teal);
+  position: relative; display: flex; flex-direction: column;
+  background: var(--card); border: 1.5px solid var(--rule); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(29,39,64,.06), 0 14px 30px -14px rgba(29,39,64,.35); }
+
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1.5px solid var(--rule); background: var(--paper-2); }
+.card .body { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card .kicker { display: flex; align-items: center; gap: 8px; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.card .kicker svg { width: 16px; height: 16px; color: var(--accent); }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.card h3 button { all: unset; cursor: pointer; }
+.card h3 button::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card h3 button:focus-visible { outline: none; }
+.card:has(h3 button:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+.card .who { margin: 0; font-size: 13px; color: var(--muted); }
+.card p.blurb { margin: 0; font-size: 14px; color: var(--ink-2); }
+.card .foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+.card .foot a { position: relative; z-index: 2; font-weight: 600; white-space: nowrap; }
+.card .foot > span { font: 600 11px/1.3 var(--mono); color: var(--muted); letter-spacing: .06em; }
+
+/* site panel */
+.site { display: grid; grid-template-columns: minmax(300px, 404px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.info {
+  --accent: var(--teal);
+  background: var(--card); border: 1.5px solid var(--rule); border-radius: var(--radius); padding: 18px 20px 20px;
+  box-shadow: var(--shadow); border-top: 4px solid var(--accent);
+}
+.eyebrow { margin: 0 0 6px; font: 600 11.5px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.info h2 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+.info .by { margin: 6px 0 12px; font-size: 14px; color: var(--ink-2); }
+.info .desc { margin: 0 0 14px; font-size: 15px; }
+.facts { margin: 0 0 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+.facts dt { font: 600 11px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; }
+.note { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; font-size: 14px; border: 1.5px solid; }
+.note strong { display: block; font: 700 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.note.added { background: var(--teal-soft); border-color: #b5ddd2; }
+.note.added strong { color: var(--teal); }
+.note.safety { background: var(--amber-soft); border-color: #ecd59b; }
+.note.safety strong { color: #8a5a00; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
+.actions .btn { justify-content: center; }
+.actions .primary { grid-column: 1 / -1; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 9px 12px;
+  border-radius: 10px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink);
+  font: 700 13px/1 var(--sans); letter-spacing: .04em; text-decoration: none; cursor: pointer;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn:hover { background: var(--paper-2); color: var(--ink); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2c3a5c; color: #fff; }
+
+.stage { min-width: 0; }
+.frame {
+  display: flex; flex-direction: column; background: var(--card); border: 1.5px solid var(--rule);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+}
+.bar { display: flex; align-items: center; gap: 6px; padding: 7px 8px 7px 14px; border-bottom: 1.5px solid var(--rule); background: var(--paper-2); }
+.bar .url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12.5px/1 var(--mono); color: var(--ink-2); }
+.bar .url b { color: var(--ink); font-weight: 700; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; border: 1.5px solid transparent;
+  background: transparent; color: var(--ink); cursor: pointer; text-decoration: none;
+}
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn:hover { background: var(--card); border-color: var(--rule); }
+.icon-btn[aria-disabled="true"] { color: #a9aab8; cursor: not-allowed; }
+.icon-btn[aria-disabled="true"]:hover { background: transparent; border-color: transparent; }
+.icon-btn .lbl { display: none; }
+.view { position: relative; height: clamp(420px, 68vh, 860px); background: var(--paper-2); }
+.view img.poster { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top left; }
+.view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--paper); }
+.cover {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; text-align: center;
+  background: linear-gradient(180deg, rgba(245,240,230,.25), rgba(245,240,230,.82) 70%);
+}
+.try {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--ink); color: #fff; font: 800 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 10px 26px -10px rgba(29,39,64,.7);
+}
+.try:hover { background: #2c3a5c; }
+.try svg { width: 18px; height: 18px; }
+.cover .sub { font: 600 12px/1.4 var(--mono); color: var(--ink-2); letter-spacing: .06em; background: rgba(251,248,242,.9); padding: 4px 10px; border-radius: 6px; }
+.loading {
+  position: absolute; inset: 0; display: none; place-items: center; align-content: center; gap: 12px;
+  background: rgba(245,240,230,.88); font: 600 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+.loading .track { width: min(320px, 70%); height: 6px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+.loading .track i { display: block; width: 35%; height: 100%; border-radius: inherit; background: var(--accent, var(--teal)); animation: slide 1.1s ease-in-out infinite; }
+@keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
+.view.is-loading .loading { display: grid; }
+.view.is-live .cover, .view.is-loading .cover { display: none; }
+
+/* expanded view: fills the window, toolbar stays visible */
+.frame.expanded { position: fixed; inset: 0; z-index: 100; border-radius: 0; border: 0; }
+.frame.expanded .view { height: auto; flex: 1; }
+.frame.expanded .icon-btn .lbl { display: inline; font: 700 12px/1 var(--sans); margin-left: 6px; }
+.frame.expanded [data-act="expand"] { width: auto; padding: 0 10px; display: inline-flex; align-items: center; }
+body.no-scroll { overflow: hidden; }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 200;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  max-width: min(520px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 12px;
+  background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+footer { padding: 6px clamp(16px, 3vw, 36px) 30px; color: var(--muted); font-size: 13px; }
+footer p { margin: 0; max-width: 980px; }
+
+/* desktop: the whole page fits the window */
+@media (min-width: 1000px) and (min-height: 640px) {
+  body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; overflow: hidden; }
+  main { overflow: auto; min-height: 0; }
+  .site { height: 100%; align-items: stretch; }
+  .info { overflow: auto; max-height: 100%; }
+  .stage, .frame { height: 100%; }
+  .view { height: auto; flex: 1; min-height: 360px; }
+  [role="tabpanel"].site-panel:not([hidden]) { height: 100%; }
+  footer { padding-bottom: 12px; }
+  footer p { max-width: none; }
+}
+@media (max-width: 999px) {
+  .site { grid-template-columns: 1fr; }
+  .intro { grid-template-columns: 1fr; }
+  .stamp { display: none; }
+}
+@media (max-width: 560px) {
+  .intro .box.about { display: none; }
+  .masthead { padding-top: 14px; }
+  .lede { font-size: 14px; }
+  .tab { padding: 9px 11px 10px; font-size: 12px; }
+  .info h2 { font-size: 22px; }
+  .view { height: 72vh; }
+  .bar .url { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .toast { transition: none; }
+  .loading .track i { animation: none; width: 100%; opacity: .5; }
+}
+@media print {
+  .tabs-wrap, .stage, .actions, .toast { display: none !important; }
+  body { background: #fff; height: auto; overflow: visible; display: block; }
+  [role="tabpanel"][hidden] { display: block; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="3" y="9" width="17" height="17" rx="3" fill="#fbf8f2" stroke="#1d2740" stroke-width="2"/>
+      <rect x="11" y="4" width="17" height="17" rx="3" fill="#0f766e" stroke="#1d2740" stroke-width="2"/>
+      <path d="M15.5 12.5h8M15.5 16h5" stroke="#fbf8f2" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Cloned Courses</h1>
+      <p class="tag">Learn · Try · Teach</p>
+    </div>
+  </div>
+  <p class="lede">Eight interactive explainers by other creators, mirrored here with their permission. Each is one self-contained file that runs in the browser. All rights stay with the original authors.</p>
+  <div class="stamp" aria-label="8 sites, checked 5 December 2026"><b>8 sites</b>checked 5 Dec 2026</div>
+</header>
+
+<nav class="tabs-wrap" aria-label="Cloned sites">
+  <div class="tablist" role="tablist" aria-label="Cloned sites" id="tablist"></div>
+</nav>
+
+<main id="panels">
+  <noscript>
+    <p>Turn on JavaScript to see the tabs. The cloned sites are:</p>
+    <ul>
+      <li><a href="designed-to-scale.html">System Design (Designed to Scale)</a> by Dilum Sanjaya</li>
+      <li><a href="backcountry-101.html">Backcountry 101</a> by Dilum Sanjaya</li>
+      <li><a href="electronics-101.html">Electronics 101</a> by Dilum Sanjaya</li>
+      <li><a href="algo-lab.html">Algo Lab</a> by Dilum Sanjaya</li>
+      <li><a href="how-its-wired.html">How It’s Wired</a> by Dilum Sanjaya</li>
+      <li><a href="roverkit.html">RoverKit</a> by Dilum Sanjaya</li>
+      <li><a href="learn-bitcoin.html">Learn Bitcoin</a> by Protocol Explorer, with added lessons</li>
+      <li><a href="ai-atlas.html">AI Atlas</a> by Code First Technologies</li>
+    </ul>
+  </noscript>
+</main>
+
+<footer>
+  <p>Mirrored with permission. Six courses are by <a href="https://x.com/DilumSanjaya" target="_blank" rel="noopener">Dilum Sanjaya</a>; Learn Bitcoin lessons 1–3 and its lesson engine are by <a href="https://protocolexplorer.org" target="_blank" rel="noopener">Protocol Explorer</a>; AI Atlas is by <a href="https://codefirsttech.ai" target="_blank" rel="noopener">Code First Technologies</a>. Anything marked “Added in this copy” was written for materials.teachingtools.dev.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DILUM = { name: 'Dilum Sanjaya', url: 'https://x.com/DilumSanjaya' };
+
+  var ICONS = {
+    overview: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    servers: '<rect x="4" y="3.5" width="16" height="5" rx="1.5"/><rect x="4" y="9.5" width="16" height="5" rx="1.5"/><rect x="4" y="15.5" width="16" height="5" rx="1.5"/><path d="M7.5 6h.01M7.5 12h.01M7.5 18h.01"/>',
+    tent: '<path d="M2.5 20.5 12 4l9.5 16.5z"/><path d="M12 4v16.5M8.5 20.5 12 14l3.5 6.5"/>',
+    resistor: '<path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4h4"/>',
+    tree: '<circle cx="12" cy="5" r="2.2"/><circle cx="6.5" cy="12.5" r="2.2"/><circle cx="17.5" cy="12.5" r="2.2"/><circle cx="4" cy="19.5" r="2.2"/><circle cx="10" cy="19.5" r="2.2"/><path d="m10.6 6.7-2.7 3.9M13.4 6.7l2.7 3.9M5.6 14.6 4.7 17.4M7.5 14.6l1.6 2.8"/>',
+    plug: '<path d="M9 3v5M15 3v5M6 8h12v3.5a6 6 0 0 1-12 0z"/><path d="M12 17.5V21"/>',
+    rover: '<rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/><path d="M9 8V5.5h6V8M10.5 11.5h.01M13.5 11.5h.01"/>',
+    blocks: '<rect x="2.5" y="7" width="8" height="10" rx="1.5"/><rect x="13.5" y="7" width="8" height="10" rx="1.5"/><path d="M10.5 12h3M5 10.5h3M5 13.5h2M16 10.5h3M16 13.5h2"/>',
+    network: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="12" cy="21" r="1.8"/><path d="m6 6.4 3.8 3.6M18 6.4l-3.8 3.6M12 15v4.2"/>'
+  };
+  var UI = {
+    play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+    reload: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>',
+    expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+    shrink: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    download: '<path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/>',
+    link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'
+  };
+  function svg(paths, extra) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + paths + '</svg>';
+  }
+
+  var SITES = [
+    {
+      id: 'designed-to-scale', short: '40 lessons', tab: 'System Design', title: 'System Design', alt: 'Designed to Scale',
+      icon: 'servers', accent: '#6d4fc7', subject: 'Computer science',
+      author: DILUM, original: 'https://designed-to-scale.vercel.app/', size: '17.5 MB',
+      lessons: '40 lessons in 9 units',
+      blurb: 'How big websites stay fast and stay up, one animated diagram at a time.',
+      desc: 'An interactive system design course. Each idea is an animated diagram you step through: load balancing, caching, sharding, consensus, queues and whole-system designs, from one server to millions of users.',
+      fits: 'VCE Software Development and Applied Computing (networks, data); Years 10–12 Digital Technologies',
+      added: 'The <b>Practice</b>, <b>Design Lab</b> and <b>Cheatsheets</b> tabs. They were marked “coming soon” on the original when this copy was made.'
+    },
+    {
+      id: 'backcountry-101', short: 'Skill lessons', tab: 'Backcountry 101', title: 'Backcountry 101',
+      icon: 'tent', accent: '#2f6b3a', subject: 'Outdoor education',
+      author: DILUM, original: 'https://backcountry-101.vercel.app/', size: '10.5 MB',
+      lessons: 'Step-by-step skill lessons',
+      blurb: 'Survival skills in 3D: fire, shelter, water and signalling.',
+      desc: 'Survival skills, step by step, in interactive 3D: light a campfire, make a bow drill, filter water, build a lean-to, signal for rescue and pack a survival kit.',
+      fits: 'Outdoor education, camp preparation, Health and PE',
+      safety: 'Practise fire, knife and water-treatment skills only with a supervising adult, and follow local fire restrictions and total fire ban days.'
+    },
+    {
+      id: 'electronics-101', short: '68 lessons', tab: 'Electronics 101', title: 'Electronics 101',
+      icon: 'resistor', accent: '#c2410c', subject: 'Electronics',
+      author: DILUM, original: 'https://electronics-101-six.vercel.app/', size: '8.5 MB',
+      lessons: '68 lessons',
+      blurb: 'Switch circuits on, swap parts and watch the current flow.',
+      desc: 'Electronics from scratch with interactive 3D circuits: batteries, resistors, LEDs, capacitors, switches, transistors, sensors, op-amps, 555 timers and logic gates. Switch each circuit on, change its parts and watch the current flow.',
+      fits: 'Years 9–10 Digital Technologies and electronics electives, VCE Systems Engineering, Physics'
+    },
+    {
+      id: 'algo-lab', short: '86 lessons', tab: 'Algo Lab', title: 'Algo Lab',
+      icon: 'tree', accent: '#d9482b', subject: 'Algorithms',
+      author: DILUM, original: 'https://byte-sized-algorithms.vercel.app/', size: '9.6 MB',
+      lessons: '86 lessons in 14 units',
+      blurb: 'Data structures and algorithms, step by step, with pseudocode.',
+      desc: 'Data structures and algorithms in short lessons. Each one is a step-by-step walkthrough with an isometric diagram that moves as you go, plus pseudocode and a step counter: Big-O, arrays, linked lists, stacks and queues, hashing, trees, heaps, graphs, sorting and searching, greedy algorithms, backtracking and dynamic programming.',
+      fits: 'VCE Software Development and Algorithmics; Year 10 programming',
+      added: 'The <b>Practice</b>, <b>Cheatsheets</b>, <b>Challenges</b> and <b>Progress</b> tabs, which were marked “coming soon” on the original. The unchanged original build is kept at <a href="algo-lab-original/">algo-lab-original/</a>.'
+    },
+    {
+      id: 'how-its-wired', short: '37 lessons', tab: 'How It’s Wired', title: 'How It’s Wired',
+      icon: 'plug', accent: '#1f5fbf', subject: 'Electricity',
+      author: DILUM, original: 'https://how-its-wired.vercel.app/', size: '6.8 MB',
+      lessons: '37 lessons · 21 languages',
+      blurb: 'The power in your home, from a first circuit to the RCD.',
+      desc: 'The electricity in your home, explained in 3D: a first circuit, wiring a plug, the wiring of a house, two-way switches and dimmers, motors and transformers, thermostats, solar panels and generators, the distribution board, fuses, trip switches, RCDs and earthing. Switch each circuit on, make it go wrong and watch what protects you.',
+      fits: 'Years 9–10 Science and Physics (electricity), Systems Engineering, home safety',
+      safety: 'For understanding only. Mains wiring is dangerous and in Australia it is illegal for anyone but a licensed electrician to do it.'
+    },
+    {
+      id: 'roverkit', short: 'Build + simulator', tab: 'RoverKit', title: 'RoverKit',
+      icon: 'rover', accent: '#a16207', subject: 'Robotics',
+      author: DILUM, original: 'https://roverkit.vercel.app/', size: '3.0 MB',
+      lessons: '10 build steps + simulator',
+      blurb: 'Build a robot car in 3D, then drive it in the simulator.',
+      desc: 'Build a four-wheel robot car with an Arduino UNO or ESP32, step by step in 3D, from the parts list to the wiring, then drive it in the built-in simulator.',
+      fits: 'Years 8–10 Digital Technologies and robotics, VCE Systems Engineering',
+      safety: 'The build uses 18650 lithium-ion cells. Use protected cells and a proper charger, and never leave them charging unattended.'
+    },
+    {
+      id: 'learn-bitcoin', short: '18 lessons', tab: 'Learn Bitcoin', title: 'Learn Bitcoin',
+      icon: 'blocks', accent: '#b45309', subject: 'Digital systems',
+      author: { name: 'Protocol Explorer', url: 'https://protocolexplorer.org' }, original: 'https://protocolexplorer.org/learn-bitcoin', size: '5.4 MB',
+      lessons: '18 lessons',
+      blurb: 'How Bitcoin works, through hands-on experiments.',
+      desc: 'How Bitcoin works, through interactive experiments: transactions and signatures, hashing and blocks, mining and pools, Taproot, Stratum V2, consensus and exchanges.',
+      fits: 'VCE Applied Computing (cybersecurity, data), Years 9–10 Digital Technologies, Economics',
+      added: '<b>Lessons 4–18</b> (text and labs) were written for this site in Protocol Explorer’s style; they were not written or reviewed by Protocol Explorer. The paid lessons, prices and sign-in were removed.',
+      safety: 'Teaches how the technology works. It is not financial advice.'
+    },
+    {
+      id: 'ai-atlas', short: '158 lessons', tab: 'AI Atlas', title: 'AI Atlas',
+      icon: 'network', accent: '#1d4ed8', subject: 'AI and cloud',
+      author: { name: 'Code First Technologies', url: 'https://codefirsttech.ai' }, original: 'https://aiatlas.codefirsttech.ai/', size: '8.5 MB',
+      lessons: '158 lessons in 46 modules',
+      blurb: 'See how AI agents really work, scene by animated scene.',
+      desc: 'Animated, narrated lessons on large language models, AI agents, the Model Context Protocol, agentic patterns, Azure cloud services, AIOps and MLOps, DevOps and DevSecOps, system design, and data structures and algorithms.',
+      fits: 'VCE Applied Computing and Software Development, staff professional learning',
+      added: 'Changed in this copy: analytics and the cookie banner are removed, and the certification exam and certificate checks open the original site, because they need its server.'
+    }
+  ];
+
+  var tablist = document.getElementById('tablist');
+  var panels = document.getElementById('panels');
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3600);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function pageUrl(file) { return new URL(file, location.href).href; }
+  function host(u) { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+
+  var TABS = [{ id: 'overview', tab: 'Overview', icon: 'overview' }].concat(SITES);
+
+  // ----- tabs -----
+  TABS.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.id = 'tab-' + t.id;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'panel-' + t.id);
+    b.setAttribute('aria-selected', 'false');
+    b.tabIndex = -1;
+    b.dataset.id = t.id;
+    if (t.accent) b.style.setProperty('--accent', t.accent);
+    b.innerHTML = '<span class="num">' + pad(i) + '</span>' + svg(ICONS[t.icon]) + '<span>' + esc(t.tab) + '</span>';
+    tablist.appendChild(b);
+  });
+
+  function edges() {
+    var l = tablist.scrollLeft > 2, r = tablist.scrollLeft + tablist.clientWidth < tablist.scrollWidth - 2;
+    tablist.classList.toggle('fade-l', l); tablist.classList.toggle('fade-r', r);
+  }
+  tablist.addEventListener('scroll', edges, { passive: true });
+  window.addEventListener('resize', edges);
+
+  // ----- overview panel -----
+  var ov = document.createElement('section');
+  ov.id = 'panel-overview';
+  ov.setAttribute('role', 'tabpanel');
+  ov.setAttribute('aria-labelledby', 'tab-overview');
+  ov.tabIndex = 0;
+  ov.hidden = true;
+  ov.innerHTML =
+    '<div class="intro">' +
+      '<div class="box"><h2>How to use this page</h2><ol>' +
+        '<li>Pick a tab to see a course with its credits and a live preview you can try here.</li>' +
+        '<li>For class, use <b>Open full page</b>: each course runs best in its own browser tab. <b>Copy link</b> gives you its address to share.</li>' +
+        '<li>Each course is one self-contained file. <b>Download</b> keeps a copy that opens without the internet.</li>' +
+      '</ol></div>' +
+      '<div class="box about"><h2>About these copies</h2><p>Mirrored with the authors’ permission, unchanged except where a tab says “Added in this copy” or “Changed in this copy”. Lessons, art and code belong to their authors; the originals are linked on every tab.</p></div>' +
+    '</div>' +
+    '<div class="grid">' + SITES.map(function (s, i) {
+      return '<article class="card" style="--accent:' + s.accent + '">' +
+        '<img src="thumbs/' + s.id + '.jpg" alt="" width="960" height="600" loading="lazy">' +
+        '<div class="body">' +
+          '<div class="kicker">' + svg(ICONS[s.icon]) + pad(i + 1) + ' · ' + esc(s.subject) + '</div>' +
+          '<h3><button type="button" data-goto="' + s.id + '">' + esc(s.title) + '</button></h3>' +
+          '<p class="who">By ' + esc(s.author.name) + '</p>' +
+          '<p class="blurb">' + esc(s.blurb) + '</p>' +
+          '<div class="foot"><span>' + esc(s.short) + '</span><a href="' + s.id + '.html" target="_blank" rel="noopener">Open full page<span class="sr-only"> of ' + esc(s.title) + ' (new tab)</span> ↗</a></div>' +
+        '</div></article>';
+    }).join('') + '</div>';
+  panels.appendChild(ov);
+
+  // ----- site panels -----
+  SITES.forEach(function (s, i) {
+    var p = document.createElement('section');
+    p.id = 'panel-' + s.id;
+    p.className = 'site-panel';
+    p.setAttribute('role', 'tabpanel');
+    p.setAttribute('aria-labelledby', 'tab-' + s.id);
+    p.tabIndex = 0;
+    p.hidden = true;
+    var file = s.id + '.html';
+    p.innerHTML =
+      '<div class="site">' +
+        '<div class="info" style="--accent:' + s.accent + '">' +
+          '<p class="eyebrow">' + pad(i + 1) + ' / ' + pad(SITES.length) + ' · ' + esc(s.subject) + '</p>' +
+          '<h2>' + esc(s.title) + '</h2>' +
+          '<p class="by">By <a href="' + s.author.url + '" target="_blank" rel="noopener">' + esc(s.author.name) + '</a>' +
+            (s.alt ? ' · also known as <i>' + esc(s.alt) + '</i>' : '') + '</p>' +
+          '<p class="desc">' + esc(s.desc) + '</p>' +
+          '<div class="actions">' +
+            '<a class="btn primary" href="' + file + '" target="_blank" rel="noopener">' + svg(UI.external) + 'Open full page<span class="sr-only"> (new tab)</span></a>' +
+            '<button class="btn" type="button" data-act="copy">' + svg(UI.link) + 'Copy link</button>' +
+            '<a class="btn" href="' + file + '" download>' + svg(UI.download) + 'Download</a>' +
+          '</div>' +
+          '<dl class="facts">' +
+            '<dt>Content</dt><dd>' + esc(s.lessons) + '</dd>' +
+            '<dt>Suits</dt><dd>' + esc(s.fits) + '</dd>' +
+            '<dt>File</dt><dd>One file, ' + esc(s.size) + '</dd>' +
+            '<dt>Original</dt><dd><a href="' + s.original + '" target="_blank" rel="noopener">' + esc(host(s.original)) + '</a></dd>' +
+          '</dl>' +
+          (s.added ? '<div class="note added"><strong>' + (/^Changed/.test(s.added) ? 'Changed in this copy' : 'Added in this copy') + '</strong>' + s.added.replace(/^Changed in this copy: /, '') + '</div>' : '') +
+          (s.safety ? '<div class="note safety"><strong>Safety</strong>' + esc(s.safety) + '</div>' : '') +
+        '</div>' +
+        '<div class="stage">' +
+          '<div class="frame" style="--accent:' + s.accent + '">' +
+            '<div class="bar">' +
+              '<span class="url" title="' + esc(pageUrl(file)) + '">' + esc(host(new URL('.', location.href).href)) + '/<b>' + esc(file) + '</b></span>' +
+              '<button class="icon-btn" type="button" data-act="reload" aria-disabled="true" aria-label="Restart the live preview">' + svg(UI.reload) + '</button>' +
+              '<button class="icon-btn" type="button" data-act="expand" aria-disabled="true" aria-label="Fill the window with the live preview">' + svg(UI.expand) + '<span class="lbl">Exit full view</span></button>' +
+              '<a class="icon-btn" href="' + file + '" target="_blank" rel="noopener" aria-label="Open ' + esc(s.title) + ' in a new tab">' + svg(UI.external) + '</a>' +
+            '</div>' +
+            '<div class="view">' +
+              '<img class="poster" src="thumbs/' + s.id + '.jpg" alt="Screenshot of ' + esc(s.title) + '" width="960" height="600">' +
+              '<div class="cover"><button class="try" type="button" data-act="start">' + svg(UI.play) + 'Try it here</button>' +
+                '<span class="sub">Loads the live course (' + esc(s.size) + ')</span></div>' +
+              '<div class="loading" role="status"><span>Loading ' + esc(s.title) + '…</span><div class="track"><i></i></div></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    panels.appendChild(p);
+  });
+
+  // ----- live preview -----
+  var live = null; // { id, panel }
+  function siteById(id) { for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) return SITES[i]; return null; }
+  function setReady(panel, on) {
+    panel.querySelectorAll('[data-act="reload"],[data-act="expand"]').forEach(function (b) { b.setAttribute('aria-disabled', on ? 'false' : 'true'); });
+  }
+  function start(panel) {
+    var id = panel.id.slice(6), s = siteById(id);
+    if (live && live.panel !== panel) stop(live.panel);
+    var view = panel.querySelector('.view');
+    var old = view.querySelector('iframe');
+    if (old) old.remove();
+    var f = document.createElement('iframe');
+    f.title = 'Live preview of ' + s.title;
+    f.setAttribute('allow', 'fullscreen; clipboard-write; autoplay');
+    f.setAttribute('allowfullscreen', '');
+    f.addEventListener('load', function () {
+      view.classList.remove('is-loading');
+      view.classList.add('is-live');
+      setReady(panel, true);
+    });
+    view.classList.remove('is-live');
+    view.classList.add('is-loading');
+    setReady(panel, false);
+    f.src = s.id + '.html';
+    view.appendChild(f);
+    live = { id: id, panel: panel };
+  }
+  function stop(panel) {
+    var view = panel.querySelector('.view');
+    var f = view.querySelector('iframe');
+    if (f) { f.src = 'about:blank'; f.remove(); }
+    view.classList.remove('is-live', 'is-loading');
+    setReady(panel, false);
+    collapse(panel);
+    if (live && live.panel === panel) live = null;
+  }
+  function expand(panel) {
+    var fr = panel.querySelector('.frame'), b = panel.querySelector('[data-act="expand"]');
+    fr.classList.add('expanded');
+    document.body.classList.add('no-scroll');
+    b.setAttribute('aria-label', 'Exit full view');
+    b.querySelector('svg').outerHTML = svg(UI.shrink);
+  }
+  function collapse(panel) {
+    var fr = panel.querySelector('.frame'), b = panel.querySelector('[data-act="expand"]');
+    if (!fr.classList.contains('expanded')) return;
+    fr.classList.remove('expanded');
+    document.body.classList.remove('no-scroll');
+    b.setAttribute('aria-label', 'Fill the window with the live preview');
+    b.querySelector('svg').outerHTML = svg(UI.expand);
+  }
+  var autoStart = window.matchMedia('(min-width: 1000px) and (pointer: fine)').matches &&
+    !(navigator.connection && navigator.connection.saveData);
+
+  // ----- selecting tabs -----
+  function select(id, opts) {
+    opts = opts || {};
+    var tab = document.getElementById('tab-' + id);
+    if (!tab) { id = 'overview'; tab = document.getElementById('tab-overview'); }
+    tablist.querySelectorAll('[role="tab"]').forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.querySelectorAll('[role="tabpanel"]').forEach(function (p) { p.hidden = p.id !== 'panel-' + id; });
+    if (live && live.id !== id) stop(live.panel);
+    var s = siteById(id);
+    document.title = (s ? s.title + ' · ' : '') + 'Cloned Courses';
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    setTimeout(edges, 400);
+    if (opts.hash !== false) {
+      var h = id === 'overview' ? location.pathname + location.search : '#' + id;
+      if (history.replaceState) history.replaceState(null, '', h); else location.hash = id;
+    }
+    if (opts.focusPanel) document.getElementById('panel-' + id).focus({ preventScroll: true });
+    var main = document.getElementById('panels'); main.scrollTop = 0;
+    if (s && autoStart && !(live && live.id === id)) start(document.getElementById('panel-' + id));
+  }
+
+  tablist.addEventListener('click', function (e) {
+    var t = e.target.closest('[role="tab"]');
+    if (t) select(t.dataset.id);
+  });
+  tablist.addEventListener('keydown', function (e) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = tabs.length - 1;
+    if (n !== null) { e.preventDefault(); tabs[n].focus(); tabs[n].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  });
+
+  panels.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-goto]');
+    if (go) { select(go.dataset.goto, { focusPanel: true }); return; }
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var panel = b.closest('[role="tabpanel"]');
+    var act = b.dataset.act;
+    if (b.getAttribute('aria-disabled') === 'true') {
+      toast(act === 'expand'
+        ? 'Start the live preview first (press “Try it here”), then you can fill the window with it.'
+        : 'There is nothing to restart yet. Press “Try it here” to load the live course.');
+      return;
+    }
+    if (act === 'start' || act === 'reload') start(panel);
+    else if (act === 'expand') { if (panel.querySelector('.frame').classList.contains('expanded')) collapse(panel); else expand(panel); }
+    else if (act === 'copy') {
+      var url = pageUrl(panel.id.slice(6) + '.html');
+      var done = function () { toast('Link copied: ' + url); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url); });
+      else fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+    ta.remove();
+    toast(ok ? 'Link copied: ' + text : 'Copy this link: ' + text);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && live) collapse(live.panel);
+  });
+  window.addEventListener('hashchange', function () { select(location.hash.slice(1) || 'overview', { hash: false }); });
+
+  select(location.hash.slice(1) || 'overview', { hash: false });
+})();
+</script>
+</body>
+</html>

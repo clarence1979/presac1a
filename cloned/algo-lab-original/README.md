@@ -3,7 +3,7 @@
 Algo Lab by Dilum Sanjaya ([@DilumSanjaya](https://x.com/DilumSanjaya)): 86 short lessons on data structures and algorithms, each a step-by-step walkthrough with an isometric diagram.
 
 - Original: https://byte-sized-algorithms.vercel.app
-- This copy: https://materials.teachingtools.dev/algo-lab/
+- This copy: https://materials.teachingtools.dev/cloned/algo-lab-original/
 
 Mirrored here with the author's permission. All rights remain with the author.
 
