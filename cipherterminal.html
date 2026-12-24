@@ -132,5 +132,14 @@ window.mainloop()`}),y.jsx("p",{className:"bonus-challenge",children:'EXTENSION:
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  <script>
+/* A click on empty terminal space puts the cursor back on the typing line. */
+document.addEventListener('click',function(e){
+  if(e.target.closest('input,textarea,button,a,[role=button],[contenteditable]'))return;
+  if(String(window.getSelection())!=='')return;
+  var i=[].filter.call(document.querySelectorAll('input:not([disabled])'),function(x){return x.offsetWidth>0});
+  if(i.length===1&&!document.querySelector('textarea'))i[0].focus();
+});
+</script>
+</body>
 </html>
