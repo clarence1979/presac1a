@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Saved work</title>
+<script>
+// Hands a person's own saved work to the five apps that moved to their own addresses. It stays in this browser,
+// it only answers those five addresses, and it never sends keys, passes or tokens.
+(function () {
+  var APPS = { replicate: ['ai-generator-gallery', 'timeline_media'], note: ['LectureRecorderDB'], codewright: [], cars: [], math: [] };
+  var PRIVATE = /key|token|pass|secret|api_cache|eduai|credential/i;
+  function read(name) {
+    return new Promise(function (ok) {
+      var fresh = false, r = indexedDB.open(name);
+      r.onupgradeneeded = function () { fresh = true; r.transaction.abort(); }; // nothing was ever saved here
+      r.onerror = function () { ok(null); };
+      r.onsuccess = function () {
+        var db = r.result, out = { name: name, version: db.version, stores: [] }, names = [].slice.call(db.objectStoreNames);
+        if (fresh || !names.length) { db.close(); return ok(null); }
+        var t = db.transaction(names, 'readonly');
+        t.oncomplete = function () { db.close(); ok(out); };
+        t.onerror = function () { db.close(); ok(null); };
+        names.forEach(function (n) {
+          var o = t.objectStore(n), s = { name: n, keyPath: o.keyPath, auto: o.autoIncrement, rows: [], indexes: [].map.call(o.indexNames, function (i) { var x = o.index(i); return { name: x.name, keyPath: x.keyPath, unique: x.unique, multi: x.multiEntry }; }) };
+          out.stores.push(s);
+          o.openCursor().onsuccess = function (e) { var c = e.target.result; if (c) { s.rows.push({ key: c.key, value: c.value }); c.continue(); } };
+        });
+      };
+    });
+  }
+  addEventListener('message', function (e) {
+    var m = /^https:\/\/([a-z]+)\.teachingtools\.dev$/.exec(e.origin);
+    if (!m || !APPS.hasOwnProperty(m[1]) || !e.data || e.data.type !== 'tt-carry') return;
+    var local = {};
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!PRIVATE.test(k)) local[k] = localStorage.getItem(k); } } catch (x) {}
+    Promise.all(APPS[m[1]].map(read)).then(function (d) { e.source.postMessage({ type: 'tt-carry-data', local: local, dbs: d.filter(Boolean) }, e.origin); });
+  });
+  if (parent !== window) parent.postMessage({ type: 'tt-carry-ready' }, '*');
+})();
+</script>
